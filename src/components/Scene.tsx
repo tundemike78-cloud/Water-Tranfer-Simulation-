@@ -7,6 +7,8 @@ import DistanceMarkers from './DistanceMarkers';
 import WaterBody from './WaterBody';
 import { Html } from '@react-three/drei';
 
+import ElevationRuler from './ElevationRuler';
+
 interface SceneProps {
   isPlaying: boolean;
   isKidMode?: boolean;
@@ -31,6 +33,10 @@ const Scene: React.FC<SceneProps> = ({ isPlaying, isKidMode }) => {
 
   return (
     <>
+      {/* Elevation Rulers for visual scale */}
+      <ElevationRuler position={[-45, 0, -20]} height={10} />
+      <ElevationRuler position={[-45, 0, 350]} height={10} />
+      
       {/* 1. Water Source (Lake) */}
       <WaterBody position={[0, -0.5, -20]} size={[100, 1, 60]} />
       <Html position={[0, 4, -10]} center>
@@ -44,6 +50,11 @@ const Scene: React.FC<SceneProps> = ({ isPlaying, isKidMode }) => {
          </div>
       </Html>
       <Terrain length={400} width={100} heightGain={10} />
+      {/* Elevation Profile Visual Aid */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.1, 150]}>
+        <planeGeometry args={[100, 400]} />
+        <meshStandardMaterial color="#0ea5e9" transparent opacity={0.05} />
+      </mesh>
       <gridHelper args={[1000, 100, isKidMode ? "#1e3a8a" : "#1e293b", "#0f172a"]} position={[0, -0.9, 150]} />
 
       {/* 3. Primary Pump Station (0km) */}

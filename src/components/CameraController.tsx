@@ -42,7 +42,8 @@ const CameraController: React.FC<CameraControllerProps> = ({ mode, isAutoPlaying
       const zBase = (progress / 100) * 350;
       const yBase = (progress / 100) * 10;
       
-      targetPos.current.set(30, yBase + 25, zBase - 20);
+      // Offset camera to the side to see the profile better
+      targetPos.current.set(60, yBase + 15, zBase - 15);
       lookAtPos.current.set(0, yBase, zBase + 20);
     }
 

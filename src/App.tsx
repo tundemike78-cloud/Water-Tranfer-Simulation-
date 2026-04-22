@@ -209,6 +209,26 @@ export default function App() {
 
         {/* Bottom HUD - Hidden in Kid Mode or replaced */}
         <div className="absolute bottom-16 left-1/2 -translate-x-1/2 z-10 w-full max-w-5xl px-8 pointer-events-none">
+          {/* Elevation Height HUD */}
+          <div className="flex justify-center mb-6">
+             <div className="bg-[#12161f]/90 backdrop-blur-xl border border-blue-500/30 px-6 py-2.5 rounded-sm flex items-center gap-6 shadow-2xl">
+                <div className="flex flex-col">
+                  <span className="text-[8px] font-bold text-slate-500 uppercase tracking-[0.2em] font-mono">Current Altitude</span>
+                  <div className="flex items-baseline gap-1">
+                    <span className="text-2xl font-black text-white font-mono">{progress.toFixed(1)}</span>
+                    <span className="text-blue-500 font-mono text-[10px] font-bold uppercase">M</span>
+                  </div>
+                </div>
+                <div className="w-32 h-1.5 bg-slate-900 rounded-sm overflow-hidden relative">
+                  <div className="absolute inset-0 bg-blue-500/10" />
+                  <motion.div 
+                    animate={{ width: `${progress}%` }}
+                    className="h-full bg-blue-500 shadow-[0_0_10px_#3b82f6]"
+                  />
+                </div>
+             </div>
+          </div>
+
           {isKidMode && isPlaying ? (
             <div className="flex flex-col items-center gap-2">
                  <div className="w-full max-w-2xl h-6 bg-slate-900 rounded-full border-4 border-slate-800 overflow-hidden relative shadow-2xl">
